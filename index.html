@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vertical AI Hackathon — San Francisco. Healthtech, Personal AI, and Physical Intelligence. Official event page with judging panel and registration." />
+  <title>Vertical AI Hackathon | San Francisco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b0a;
+      --bg-elevated: #0f1614;
+      --bg-card: #121c19;
+      --stroke: rgba(180, 220, 200, 0.12);
+      --text: #e6f2ea;
+      --text-muted: #8aa99a;
+      --accent: #5eead4;
+      --accent-dim: rgba(94, 234, 212, 0.15);
+      --warm: #f4d58d;
+      --font-display: "Syne", system-ui, sans-serif;
+      --font-body: "EB Garamond", Georgia, serif;
+      --max: 72rem;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip:focus {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: var(--bg);
+      z-index: 9999;
+      border-radius: 8px;
+    }
+
+    /* Atmospheric background */
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(94, 234, 212, 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 30%, rgba(244, 213, 141, 0.06), transparent 50%),
+        var(--bg);
+    }
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    header {
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(7, 11, 10, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav a {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 0 0 var(--accent-dim);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px var(--accent-dim);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--stroke);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { overflow-x: hidden; }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+    .hero-badge {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--warm);
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0 0 1.25rem;
+      max-width: 14ch;
+      animation: fadeUp 0.8s ease 0.08s both;
+    }
+    .hero-lead {
+      font-size: 1.35rem;
+      color: var(--text-muted);
+      max-width: 36ch;
+      margin: 0 0 2rem;
+      animation: fadeUp 0.8s ease 0.16s both;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      animation: fadeUp 0.8s ease 0.24s both;
+    }
+    .hero-meta {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--stroke);
+      animation: fadeUp 0.8s ease 0.32s both;
+    }
+    .meta-item dt {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 0 0 0.35rem;
+    }
+    .meta-item dd { margin: 0; font-size: 1.1rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+    section h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+    .section-intro {
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin: 0 0 2rem;
+      font-size: 1.25rem;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .card-grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 900px) {
+      .card-grid.judges { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+    }
+    .card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 0.35rem;
+    }
+    .card .role {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+    .card p { margin: 0; color: var(--text-muted); font-size: 1.1rem; }
+    .card a.profile {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warm);
+      text-decoration: none;
+    }
+    .card a.profile:hover { text-decoration: underline; }
+
+    .official {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--stroke);
+      border-bottom: 1px solid var(--stroke);
+    }
+    .official .card-grid { grid-template-columns: 1fr; }
+    @media (min-width: 768px) {
+      .official .card-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .official ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+    .official li { margin-bottom: 0.5rem; }
+
+    .sponsor-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+    @media (min-width: 768px) {
+      .sponsor-block {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .sponsor-block p {
+      max-width: 52ch;
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--stroke);
+      padding: 2rem 1.5rem 3rem;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    footer p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--accent); }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#">Vertical <span>AI</span> Hackathon</a>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#judging">Judging</a>
+        <a href="#judges">Judges</a>
+        <a href="#sponsor">Sponsor</a>
+        <a class="btn btn-primary" href="https://luma.com/ohuyv1u0" rel="noopener noreferrer">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-badge">Presented by Headquarters Health Events · San Francisco</p>
+      <h1 id="hero-title">One night. Real builders. Live demos.</h1>
+      <p class="hero-lead">
+        A selective, in-person hackathon focused on <strong style="color: var(--text); font-weight: 600;">healthtech</strong>,
+        <strong style="color: var(--text); font-weight: 600;">personal AI</strong>, and
+        <strong style="color: var(--text); font-weight: 600;">physical intelligence</strong>.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://luma.com/ohuyv1u0" rel="noopener noreferrer">Attend on Luma</a>
+        <a class="btn btn-ghost" href="https://www.runtm.com" rel="noopener noreferrer">Meet the sponsor</a>
+      </div>
+      <dl class="hero-meta">
+        <div class="meta-item">
+          <dt>Format</dt>
+          <dd>Single evening · arrive with a laptop · demo by end of night</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Location</dt>
+          <dd>San Francisco, CA · exact address shared after approved registration</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Registration</dt>
+          <dd>Approval required · details and verification on the official Luma page</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="about" class="official" aria-labelledby="about-title">
+      <span class="eyebrow">About the event</span>
+      <h2 id="about-title">Built for people shipping, not spectating</h2>
+      <p class="section-intro">
+        This is a concentrated build session—not a weekend conference. We rent a room in San Francisco, fill it with practitioners who are actively building in AI, and give the night over to prototypes and demos.
+      </p>
+      <div class="card-grid two">
+        <div class="card">
+          <h3>What to expect</h3>
+          <p class="role" style="margin-bottom:0.75rem;">Arrive ready to build</p>
+          <p>Show up in the evening with your machine. You have until the end of the night to demo something working—rough edges welcome. The evening pairs well with a half-formed idea, a search for a technical co-founder, or the simple need to ship with your hands instead of another spec.</p>
+        </div>
+        <div class="card">
+          <h3>Themes</h3>
+          <p class="role" style="margin-bottom:0.75rem;">Three verticals</p>
+          <ul style="color: var(--text-muted); margin: 0; padding-left: 1.2rem; font-size: 1.1rem;">
+            <li>Healthtech — tools and workflows that move care forward</li>
+            <li>Personal AI — assistants and agents people actually live with</li>
+            <li>Physical intelligence — software meeting sensors, robotics, and the real world</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="judging" aria-labelledby="judging-title">
+      <span class="eyebrow">Official evaluation</span>
+      <h2 id="judging-title">Judging panel &amp; demo review</h2>
+      <p class="section-intro">
+        Submissions are reviewed in person at the event. A designated <strong style="color: var(--text); font-weight: 600;">judging panel</strong> of recognized founders, operators, and engineers evaluates demonstrations along dimensions such as technical execution, originality, and relevance to the hackathon themes. This public page documents the event’s structure and the panel’s identities for participants and external verification.
+      </p>
+      <div class="card">
+        <h3>How demos are considered</h3>
+        <p class="role" style="margin-bottom:0.75rem;">Transparent criteria</p>
+        <ul>
+          <li><strong style="color: var(--text);">Technical substance</strong> — Does the demo reflect real implementation work within the time window?</li>
+          <li><strong style="color: var(--text);">Novelty &amp; insight</strong> — Is there a clear idea, experiment, or product direction worth continuing?</li>
+          <li><strong style="color: var(--text);">Fit</strong> — How compelling is the project relative to healthtech, personal AI, or physical intelligence?</li>
+        </ul>
+        <p style="margin-top: 1rem; margin-bottom: 0;">Final logistics and any schedule specifics are confirmed through the official <a href="https://luma.com/ohuyv1u0" style="color: var(--accent);">Luma registration page</a>.</p>
+      </div>
+    </section>
+
+    <section id="judges" aria-labelledby="judges-title">
+      <span class="eyebrow">Judging panel</span>
+      <h2 id="judges-title">Judges</h2>
+      <p class="section-intro">
+        The following individuals serve as judges for the Vertical AI Hackathon. Biographies are summarized from public professional profiles.
+      </p>
+      <div class="card-grid judges">
+        <article class="card">
+          <h3>Mac Klinkachorn</h3>
+          <p class="role">Co-founder &amp; CEO, Trellis</p>
+          <p>Mac is the co-founder and CEO of Trellis, a healthcare AI company focused on automating pre-service paperwork and streamlining administrative workflows for providers. He previously worked on large multimodal models at Stanford AI for Stanford Health and built machine learning infrastructure at companies including Cresta, Moveworks, and Amazon. Klinkachorn studied computer science and physics at Stanford and has a background spanning AI, healthcare, and applied machine learning.</p>
+        </article>
+        <article class="card">
+          <h3>Andrej Hano</h3>
+          <p class="role">Entrepreneur &amp; Former Fintech Founder</p>
+          <p>Andrej is an entrepreneur and former fintech founder best known as the co-founder and CEO of Birdwingo, a financial education and investment platform for the next generation of European investors. He previously worked in consulting and studied Political Economy at King’s College London and International Management at Utrecht University. He is frequently invited to speak at universities and industry events on technology, AI, and fintech, has mentored members of a female entrepreneurs club, and co-founded and led a nonprofit focused on helping students study abroad.</p>
+        </article>
+        <article class="card">
+          <h3>Orestis Skoutellas</h3>
+          <p class="role">Co-founder, Headquarters Health · Event host</p>
+          <p>Orestis co-founded Headquarters Health and hosts this hackathon series in San Francisco. He holds an M.S.E. in Robotics from the University of Pennsylvania GRASP Laboratory and undergraduate training spanning computer science (Penn Engineering) and business analytics (Wharton), with a focus on the intersection of technology, entrepreneurship, and product. Previously he worked on early venture development at Atomic VC and on product at Zello; his background bridges robotics, venture-backed product building, and community-driven health events.</p>
+          <a class="profile" href="https://www.linkedin.com/in/orestisskoutellas/" rel="noopener noreferrer">LinkedIn profile</a>
+        </article>
+        <article class="card">
+          <h3>Konstantinos Mesolongitis</h3>
+          <p class="role">Engineer · ML &amp; systems</p>
+          <p>Konstantinos is an engineer with a technical background in software, reinforcement learning, and computational systems. He studied naval architecture and marine engineering at the National Technical University of Athens, where his research applied reinforcement learning to operational optimization problems, and he writes publicly on engineering topics including geospatial tooling and product development. He brings a disciplined, implementation-focused perspective to assessing builder demos.</p>
+          <a class="profile" href="https://www.linkedin.com/in/konstantinos-mesolongitis/" rel="noopener noreferrer">LinkedIn profile</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="sponsor" aria-labelledby="sponsor-title">
+      <span class="eyebrow">Sponsor</span>
+      <h2 id="sponsor-title">Runtime</h2>
+      <div class="card sponsor-block">
+        <div>
+          <p>
+            <strong style="color: var(--text);">Runtime</strong> (Y Combinator P26) is the hackathon sponsor. The team builds infrastructure that helps entire organizations adopt AI coding agents safely: secure sandboxes, per-user guardrails, org-level secrets, and real-time visibility into what every agent is building—so engineering leaders can scale agentic development without losing control.
+          </p>
+          <p style="margin-top: 1rem;">
+            Runtime supports open-source and commercial workflows; learn more on their site.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="https://www.runtm.com" rel="noopener noreferrer">Visit runtm.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong style="color: var(--text);">Vertical AI Hackathon</strong> — Healthtech, Personal AI &amp; Physical Intelligence.
+      Register on <a href="https://luma.com/ohuyv1u0" rel="noopener noreferrer">Luma</a>.
+      Sponsor: <a href="https://www.runtm.com" rel="noopener noreferrer">Runtime</a>.
+    </p>
+  </footer>
+</body>
+</html>
