@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Photos from the Vertical AI Hackathon in San Francisco — healthtech, personal AI, and physical intelligence." />
+  <title>Hackathon Photos | Vertical AI Hackathon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b0a;
+      --bg-elevated: #0f1614;
+      --bg-card: #121c19;
+      --stroke: rgba(180, 220, 200, 0.12);
+      --text: #e6f2ea;
+      --text-muted: #8aa99a;
+      --accent: #5eead4;
+      --accent-dim: rgba(94, 234, 212, 0.15);
+      --warm: #f4d58d;
+      --font-display: "Syne", system-ui, sans-serif;
+      --font-body: "EB Garamond", Georgia, serif;
+      --max: 72rem;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip:focus {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      width: auto;
+      height: auto;
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: var(--bg);
+      z-index: 9999;
+      border-radius: 8px;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(94, 234, 212, 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 30%, rgba(244, 213, 141, 0.06), transparent 50%),
+        var(--bg);
+    }
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    header {
+      border-bottom: 1px solid var(--stroke);
+      background: rgba(7, 11, 10, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    nav a {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--accent); }
+    nav a[aria-current="page"] { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 0 0 var(--accent-dim);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px var(--accent-dim);
+    }
+
+    main { overflow-x: hidden; }
+
+    .photos-hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .photos-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+    }
+    .photos-hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      max-width: 55ch;
+    }
+
+    .photo-section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
+    }
+    .photo-card {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      background: var(--bg-card);
+    }
+    .photo-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      line-height: 0;
+    }
+    .photo-open:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .photo-open img {
+      width: 100%;
+      height: auto;
+      display: block;
+      vertical-align: bottom;
+    }
+
+    #lightbox {
+      max-width: min(96vw, 1200px);
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+    #lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+    .lightbox-inner {
+      position: relative;
+      padding: 0.5rem;
+    }
+    .lightbox-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: calc(var(--radius) - 4px);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(7, 11, 10, 0.9);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--stroke);
+      padding: 2rem 1.5rem 3rem;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    footer p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">Vertical <span>AI</span> Hackathon</a>
+      <nav aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#judging">Judging</a>
+        <a href="index.html#judges">Judges</a>
+        <a href="index.html#sponsor">Sponsor</a>
+        <a href="photos.html" aria-current="page">Hackathon Photos</a>
+        <a class="btn btn-primary" href="https://luma.com/ohuyv1u0" rel="noopener noreferrer">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="photos-hero" aria-labelledby="photos-title">
+      <span class="eyebrow">Gallery</span>
+      <h1 id="photos-title">Hackathon Photos</h1>
+      <p>Moments from the Vertical AI Hackathon in San Francisco. Select a photo to view it larger.</p>
+    </section>
+
+    <section class="photo-section" aria-label="Hackathon photo gallery">
+      <div class="photo-grid">
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/664011501_1613371623229973_2636073023340680627_n.jpg" aria-haspopup="dialog" aria-label="Open photo 1 full size"><img src="images/hackathon-photos/664011501_1613371623229973_2636073023340680627_n.jpg" alt="Vertical AI Hackathon, San Francisco — photo 1" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0296.jpg" aria-haspopup="dialog" aria-label="Open photo 2 full size"><img src="images/hackathon-photos/IMG_0296.jpg" alt="Vertical AI Hackathon, San Francisco — photo 2" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0300.jpg" aria-haspopup="dialog" aria-label="Open photo 3 full size"><img src="images/hackathon-photos/IMG_0300.jpg" alt="Vertical AI Hackathon, San Francisco — photo 3" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0301.jpg" aria-haspopup="dialog" aria-label="Open photo 4 full size"><img src="images/hackathon-photos/IMG_0301.jpg" alt="Vertical AI Hackathon, San Francisco — photo 4" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0302.jpg" aria-haspopup="dialog" aria-label="Open photo 5 full size"><img src="images/hackathon-photos/IMG_0302.jpg" alt="Vertical AI Hackathon, San Francisco — photo 5" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0304.jpg" aria-haspopup="dialog" aria-label="Open photo 6 full size"><img src="images/hackathon-photos/IMG_0304.jpg" alt="Vertical AI Hackathon, San Francisco — photo 6" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0305.jpg" aria-haspopup="dialog" aria-label="Open photo 7 full size"><img src="images/hackathon-photos/IMG_0305.jpg" alt="Vertical AI Hackathon, San Francisco — photo 7" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0318.jpg" aria-haspopup="dialog" aria-label="Open photo 8 full size"><img src="images/hackathon-photos/IMG_0318.jpg" alt="Vertical AI Hackathon, San Francisco — photo 8" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0319.jpg" aria-haspopup="dialog" aria-label="Open photo 9 full size"><img src="images/hackathon-photos/IMG_0319.jpg" alt="Vertical AI Hackathon, San Francisco — photo 9" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0326.jpg" aria-haspopup="dialog" aria-label="Open photo 10 full size"><img src="images/hackathon-photos/IMG_0326.jpg" alt="Vertical AI Hackathon, San Francisco — photo 10" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0329.jpg" aria-haspopup="dialog" aria-label="Open photo 11 full size"><img src="images/hackathon-photos/IMG_0329.jpg" alt="Vertical AI Hackathon, San Francisco — photo 11" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0330.jpg" aria-haspopup="dialog" aria-label="Open photo 12 full size"><img src="images/hackathon-photos/IMG_0330.jpg" alt="Vertical AI Hackathon, San Francisco — photo 12" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0332.jpg" aria-haspopup="dialog" aria-label="Open photo 13 full size"><img src="images/hackathon-photos/IMG_0332.jpg" alt="Vertical AI Hackathon, San Francisco — photo 13" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0334.jpg" aria-haspopup="dialog" aria-label="Open photo 14 full size"><img src="images/hackathon-photos/IMG_0334.jpg" alt="Vertical AI Hackathon, San Francisco — photo 14" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0335.jpg" aria-haspopup="dialog" aria-label="Open photo 15 full size"><img src="images/hackathon-photos/IMG_0335.jpg" alt="Vertical AI Hackathon, San Francisco — photo 15" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0338.jpg" aria-haspopup="dialog" aria-label="Open photo 16 full size"><img src="images/hackathon-photos/IMG_0338.jpg" alt="Vertical AI Hackathon, San Francisco — photo 16" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0341.jpg" aria-haspopup="dialog" aria-label="Open photo 17 full size"><img src="images/hackathon-photos/IMG_0341.jpg" alt="Vertical AI Hackathon, San Francisco — photo 17" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0343.jpg" aria-haspopup="dialog" aria-label="Open photo 18 full size"><img src="images/hackathon-photos/IMG_0343.jpg" alt="Vertical AI Hackathon, San Francisco — photo 18" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0344.jpg" aria-haspopup="dialog" aria-label="Open photo 19 full size"><img src="images/hackathon-photos/IMG_0344.jpg" alt="Vertical AI Hackathon, San Francisco — photo 19" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0350.jpg" aria-haspopup="dialog" aria-label="Open photo 20 full size"><img src="images/hackathon-photos/IMG_0350.jpg" alt="Vertical AI Hackathon, San Francisco — photo 20" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0351.jpg" aria-haspopup="dialog" aria-label="Open photo 21 full size"><img src="images/hackathon-photos/IMG_0351.jpg" alt="Vertical AI Hackathon, San Francisco — photo 21" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0353.jpg" aria-haspopup="dialog" aria-label="Open photo 22 full size"><img src="images/hackathon-photos/IMG_0353.jpg" alt="Vertical AI Hackathon, San Francisco — photo 22" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0362.jpg" aria-haspopup="dialog" aria-label="Open photo 23 full size"><img src="images/hackathon-photos/IMG_0362.jpg" alt="Vertical AI Hackathon, San Francisco — photo 23" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0363.jpg" aria-haspopup="dialog" aria-label="Open photo 24 full size"><img src="images/hackathon-photos/IMG_0363.jpg" alt="Vertical AI Hackathon, San Francisco — photo 24" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0366.jpg" aria-haspopup="dialog" aria-label="Open photo 25 full size"><img src="images/hackathon-photos/IMG_0366.jpg" alt="Vertical AI Hackathon, San Francisco — photo 25" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0367.jpg" aria-haspopup="dialog" aria-label="Open photo 26 full size"><img src="images/hackathon-photos/IMG_0367.jpg" alt="Vertical AI Hackathon, San Francisco — photo 26" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0368.jpg" aria-haspopup="dialog" aria-label="Open photo 27 full size"><img src="images/hackathon-photos/IMG_0368.jpg" alt="Vertical AI Hackathon, San Francisco — photo 27" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0369.jpg" aria-haspopup="dialog" aria-label="Open photo 28 full size"><img src="images/hackathon-photos/IMG_0369.jpg" alt="Vertical AI Hackathon, San Francisco — photo 28" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0370.jpg" aria-haspopup="dialog" aria-label="Open photo 29 full size"><img src="images/hackathon-photos/IMG_0370.jpg" alt="Vertical AI Hackathon, San Francisco — photo 29" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0371.jpg" aria-haspopup="dialog" aria-label="Open photo 30 full size"><img src="images/hackathon-photos/IMG_0371.jpg" alt="Vertical AI Hackathon, San Francisco — photo 30" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0372.jpg" aria-haspopup="dialog" aria-label="Open photo 31 full size"><img src="images/hackathon-photos/IMG_0372.jpg" alt="Vertical AI Hackathon, San Francisco — photo 31" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0373.jpg" aria-haspopup="dialog" aria-label="Open photo 32 full size"><img src="images/hackathon-photos/IMG_0373.jpg" alt="Vertical AI Hackathon, San Francisco — photo 32" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0374.jpg" aria-haspopup="dialog" aria-label="Open photo 33 full size"><img src="images/hackathon-photos/IMG_0374.jpg" alt="Vertical AI Hackathon, San Francisco — photo 33" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0379.jpg" aria-haspopup="dialog" aria-label="Open photo 34 full size"><img src="images/hackathon-photos/IMG_0379.jpg" alt="Vertical AI Hackathon, San Francisco — photo 34" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0382.jpg" aria-haspopup="dialog" aria-label="Open photo 35 full size"><img src="images/hackathon-photos/IMG_0382.jpg" alt="Vertical AI Hackathon, San Francisco — photo 35" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0383.jpg" aria-haspopup="dialog" aria-label="Open photo 36 full size"><img src="images/hackathon-photos/IMG_0383.jpg" alt="Vertical AI Hackathon, San Francisco — photo 36" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0384.jpg" aria-haspopup="dialog" aria-label="Open photo 37 full size"><img src="images/hackathon-photos/IMG_0384.jpg" alt="Vertical AI Hackathon, San Francisco — photo 37" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0385.jpg" aria-haspopup="dialog" aria-label="Open photo 38 full size"><img src="images/hackathon-photos/IMG_0385.jpg" alt="Vertical AI Hackathon, San Francisco — photo 38" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0386.jpg" aria-haspopup="dialog" aria-label="Open photo 39 full size"><img src="images/hackathon-photos/IMG_0386.jpg" alt="Vertical AI Hackathon, San Francisco — photo 39" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0387.jpg" aria-haspopup="dialog" aria-label="Open photo 40 full size"><img src="images/hackathon-photos/IMG_0387.jpg" alt="Vertical AI Hackathon, San Francisco — photo 40" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0388.jpg" aria-haspopup="dialog" aria-label="Open photo 41 full size"><img src="images/hackathon-photos/IMG_0388.jpg" alt="Vertical AI Hackathon, San Francisco — photo 41" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0389.jpg" aria-haspopup="dialog" aria-label="Open photo 42 full size"><img src="images/hackathon-photos/IMG_0389.jpg" alt="Vertical AI Hackathon, San Francisco — photo 42" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0390.jpg" aria-haspopup="dialog" aria-label="Open photo 43 full size"><img src="images/hackathon-photos/IMG_0390.jpg" alt="Vertical AI Hackathon, San Francisco — photo 43" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0391.jpg" aria-haspopup="dialog" aria-label="Open photo 44 full size"><img src="images/hackathon-photos/IMG_0391.jpg" alt="Vertical AI Hackathon, San Francisco — photo 44" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0393.jpg" aria-haspopup="dialog" aria-label="Open photo 45 full size"><img src="images/hackathon-photos/IMG_0393.jpg" alt="Vertical AI Hackathon, San Francisco — photo 45" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0400.jpg" aria-haspopup="dialog" aria-label="Open photo 46 full size"><img src="images/hackathon-photos/IMG_0400.jpg" alt="Vertical AI Hackathon, San Francisco — photo 46" loading="lazy" decoding="async" /></button></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-full="images/hackathon-photos/IMG_0402.jpg" aria-haspopup="dialog" aria-label="Open photo 47 full size"><img src="images/hackathon-photos/IMG_0402.jpg" alt="Vertical AI Hackathon, San Francisco — photo 47" loading="lazy" decoding="async" /></button></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong style="color: var(--text);">Vertical AI Hackathon</strong> — Healthtech, Personal AI &amp; Physical Intelligence.
+      <a href="index.html">Back to home</a> · Register on <a href="https://luma.com/ohuyv1u0" rel="noopener noreferrer">Luma</a>.
+    </p>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Enlarged photo">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById("lightbox");
+      var imgEl = document.getElementById("lightbox-img");
+      var closeBtn = document.getElementById("lightbox-close");
+      document.querySelectorAll(".photo-open").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var src = btn.getAttribute("data-full");
+          var alt = btn.querySelector("img") && btn.querySelector("img").getAttribute("alt");
+          imgEl.setAttribute("src", src);
+          imgEl.setAttribute("alt", alt || "");
+          dialog.showModal();
+        });
+      });
+      function closeLightbox() {
+        dialog.close();
+        imgEl.removeAttribute("src");
+      }
+      closeBtn.addEventListener("click", closeLightbox);
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dialog.open) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
